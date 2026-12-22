@@ -325,6 +325,20 @@
       const extraHtml = extraText ? `<p>${escapeHtml(extraText).replace(/\n/g, '<br>')}</p><p><br></p>` : '';
       const cardsHtml = !extraText && dcconHtml ? fullCardsHtml.replace(/<p><br><\/p>$/, '') : fullCardsHtml;
       const finalBodyHtml = draft.dcconPosition === 'before' ? `${cardsHtml}${dcconHtml}${extraHtml}` : `${cardsHtml}${extraHtml}${dcconHtml}`;
+      const appendMissingYouTubeDccons = target => {
+        if (!isYoutube || !dcconHtml || !target) return false;
+        if (typeof target.value === 'string') {
+          if (target.value.includes('class="written_dccon"')) return false;
+          target.value = `${target.value}${dcconHtml}`;
+        } else {
+          if (target.querySelector?.('.written_dccon')) return false;
+          target.insertAdjacentHTML('beforeend', dcconHtml);
+        }
+        const view = target.ownerDocument?.defaultView || window;
+        target.dispatchEvent(new view.Event('input', { bubbles: true }));
+        target.dispatchEvent(new view.Event('change', { bubbles: true }));
+        return true;
+      };
 
       async function createCaptureFile(dataUrl) {
         if (!dataUrl || !dataUrl.startsWith('data:image/')) return null;
@@ -689,6 +703,7 @@
               if (targetBody) {
                 // 이미 카드나 사용자가 붙여넣은 이미지가 들어있는 경우 절대 덮어쓰지 않음
                 if (targetBody.querySelector('.chzzk-og-card') || targetBody.querySelector('img')) {
+                  appendMissingYouTubeDccons(targetBody);
                   isBodyApplied = true;
                   return true;
                 }
@@ -729,6 +744,7 @@
         const memoTextarea = document.querySelector('#memo, textarea[name="memo"], textarea[class*="memo"], textarea[name="content"], textarea#content');
         if (memoTextarea) {
           if (memoTextarea.value && memoTextarea.value.includes('chzzk-og-card')) {
+            appendMissingYouTubeDccons(memoTextarea);
             isBodyApplied = true;
             return true;
           }
@@ -742,6 +758,7 @@
         const contentEditable = document.querySelector('.note-editable, [contenteditable="true"]:not(body), div.write_content, div.editor_body');
         if (contentEditable) {
           if (contentEditable.querySelector('.chzzk-og-card') || contentEditable.querySelector('img')) {
+            appendMissingYouTubeDccons(contentEditable);
             isBodyApplied = true;
             return true;
           }

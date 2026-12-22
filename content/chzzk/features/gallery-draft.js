@@ -719,12 +719,24 @@ window.ChzzkVS = window.ChzzkVS || {};
     const image = new Image();
     await new Promise((resolve, reject) => { image.onload = resolve; image.onerror = reject; image.src = source.dataUrl; });
     const editor = document.createElement('div'); editor.id = 'chzzk-webp-editor';
-    editor.innerHTML = `<div class="chzzk-webp-dialog chzzk-still-editor" role="dialog" aria-modal="true"><div class="chzzk-webp-head"><strong>캡처 편집</strong><div class="chzzk-webp-head-actions"><button type="button" data-still-close>×</button></div></div><div class="chzzk-still-tools"><button type="button" data-still-tool="crop">자르기</button><button type="button" data-still-pen-trigger>펜 ▾</button><button type="button" data-still-eraser-trigger>지우개 ▾</button><button type="button" data-still-cleanup>배경 제거 ▾</button><button type="button" data-still-shapes>도형 ▾</button><button type="button" data-still-undo title="실행 취소">↶</button><button type="button" data-still-redo title="다시 실행">↷</button><input type="color" data-still-color value="#ff425c" title="색상"><label class="chzzk-still-size">크기 <input type="range" data-still-size min="2" max="40" value="8"><output data-still-size-value>8</output></label><span class="chzzk-still-popover" data-still-pen-list hidden><button type="button" data-still-tool="pen">펜</button><button type="button" data-still-tool="highlighter">형광펜</button></span><span class="chzzk-still-popover" data-still-eraser-list hidden><button type="button" data-still-tool="eraser">지우개</button><button type="button" data-still-clear>모든 마크업 지우기</button></span><span class="chzzk-still-popover" data-still-cleanup-list hidden><button type="button" data-still-tool="background-remove">자동 배경 제거</button><button type="button" data-still-tool="background-eraser">브러시 지우기</button></span><span class="chzzk-still-shapes" data-still-shape-list hidden><button type="button" data-still-tool="line">선</button><button type="button" data-still-tool="arrow">화살표</button><button type="button" data-still-tool="rect">사각형</button><button type="button" data-still-tool="ellipse">원</button><label><input type="checkbox" data-still-fill> 채우기</label><b>이모지</b>${['😀','😂','❤️','🔥','👍','✨'].map(value => `<button type="button" data-still-emoji="${value}">${value}</button>`).join('')}</span><span class="chzzk-still-crop-actions" data-still-crop-actions hidden><button type="button" data-still-crop-cancel>자르기 취소</button><button type="button" class="active" data-still-crop-apply>자르기 적용</button></span></div><div class="chzzk-webp-preview-wrap"><div class="chzzk-webp-preview-stage"><canvas data-still-canvas></canvas><canvas class="chzzk-still-ink" data-still-ink></canvas><div class="chzzk-webp-crop" data-still-crop hidden><i data-handle="nw"></i><i data-handle="ne"></i><i data-handle="sw"></i><i data-handle="se"></i></div><div class="chzzk-still-emoji-box" data-still-emoji-box hidden><i data-emoji-resize></i></div></div></div><div class="chzzk-webp-crop-resolution" data-still-resolution hidden></div><div class="chzzk-still-mask-tools" data-still-mask-tools hidden><button type="button" class="active" data-still-mask-mode="restore">보호 브러시</button><button type="button" data-still-mask-mode="remove">제거 브러시</button><label>크기 <input type="range" min="4" max="80" value="32" data-still-mask-size></label></div><div class="chzzk-webp-actions"><button type="button" data-still-cancel>취소</button><button type="button" class="primary" data-still-apply>적용</button></div></div>`;
+    editor.innerHTML = `<div class="chzzk-webp-dialog chzzk-still-editor" role="dialog" aria-modal="true"><div class="chzzk-webp-head"><strong>캡처 편집</strong><div class="chzzk-webp-head-actions"><button type="button" data-still-close>×</button></div></div><div class="chzzk-still-tools"><button type="button" data-still-tool="crop">자르기</button><button type="button" data-still-pen-trigger>펜 ▾</button><button type="button" data-still-eraser-trigger>지우개 ▾</button><button type="button" data-still-cleanup>배경 제거 ▾</button><button type="button" data-still-shapes>도형 ▾</button><button type="button" data-still-undo title="실행 취소">↶</button><button type="button" data-still-redo title="다시 실행">↷</button><input type="color" data-still-color value="#ff425c" title="색상"><label class="chzzk-still-size">크기 <input type="range" data-still-size min="2" max="40" value="8"><output data-still-size-value>8</output></label><span class="chzzk-still-popover" data-still-pen-list hidden><button type="button" data-still-tool="pen">펜</button><button type="button" data-still-tool="highlighter">형광펜</button></span><span class="chzzk-still-popover" data-still-eraser-list hidden><button type="button" data-still-tool="eraser">지우개</button><button type="button" data-still-clear>모든 마크업 지우기</button></span><span class="chzzk-still-popover" data-still-cleanup-list hidden><button type="button" data-still-tool="background-remove">자동 배경 제거</button><button type="button" data-still-tool="background-eraser">브러시 지우기</button></span><span class="chzzk-still-shapes" data-still-shape-list hidden><button type="button" data-still-tool="line">선</button><button type="button" data-still-tool="arrow">화살표</button><button type="button" data-still-tool="rect">사각형</button><button type="button" data-still-tool="ellipse">원</button><label><input type="checkbox" data-still-fill> 채우기</label><b>이모지</b>${['😀','😂','❤️','🔥','👍','✨'].map(value => `<button type="button" data-still-emoji="${value}">${value}</button>`).join('')}</span><span class="chzzk-still-crop-actions" data-still-crop-actions hidden><button type="button" data-still-crop-cancel>자르기 취소</button><button type="button" class="active" data-still-crop-apply>자르기 적용</button></span></div><div class="chzzk-webp-preview-wrap"><div class="chzzk-webp-preview-stage"><canvas data-still-canvas></canvas><canvas class="chzzk-still-ink" data-still-ink></canvas><div class="chzzk-webp-crop" data-still-crop hidden><i data-handle="nw"></i><i data-handle="ne"></i><i data-handle="sw"></i><i data-handle="se"></i></div><div class="chzzk-still-emoji-box" data-still-emoji-box hidden><i data-emoji-resize></i></div></div></div><div class="chzzk-webp-crop-resolution" data-still-resolution hidden></div><div class="chzzk-still-mask-tools" data-still-mask-tools hidden><button type="button" class="active" data-still-mask-mode="restore">보호 브러시</button><button type="button" data-still-mask-mode="remove">제거 브러시</button><label>크기 <input type="range" min="4" max="80" value="32" data-still-mask-size></label></div><div class="chzzk-webp-actions"><div class="chzzk-still-adjustments"><label>밝기 <input type="range" min="0" max="200" value="100" data-still-brightness><output data-still-brightness-value>100%</output></label><label>대비 <input type="range" min="0" max="200" value="100" data-still-contrast><output data-still-contrast-value>100%</output></label><label>채도 <input type="range" min="0" max="200" value="100" data-still-saturation><output data-still-saturation-value>100%</output></label></div><button type="button" data-still-cancel>취소</button><button type="button" class="primary" data-still-apply>적용</button></div></div>`;
     document.body.appendChild(editor);
     const canvas = editor.querySelector('[data-still-canvas]'); canvas.width = image.naturalWidth; canvas.height = image.naturalHeight; canvas.getContext('2d').drawImage(image, 0, 0);
     canvas.parentElement.style.setProperty('--webp-video-ratio', `${canvas.width} / ${canvas.height}`); canvas.parentElement.style.setProperty('--webp-max-width', `${52 * canvas.width / canvas.height}vh`);
     const ink = editor.querySelector('[data-still-ink]'); ink.width = canvas.width; ink.height = canvas.height; const inkContext = ink.getContext('2d');
     let baseDataUrl = source.dataUrl; let history = []; let future = [];
+    const stillAdjustments = { brightness: 100, contrast: 100, saturation: 100 };
+    const stillFilter = () => `brightness(${stillAdjustments.brightness}%) contrast(${stillAdjustments.contrast}%) saturate(${stillAdjustments.saturation}%)`;
+    const renderStillAdjustments = () => {
+      for (const key of ['brightness', 'contrast', 'saturation']) {
+        const input = editor.querySelector(`[data-still-${key}]`);
+        const output = editor.querySelector(`[data-still-${key}-value]`);
+        if (input) input.value = stillAdjustments[key];
+        if (output) output.textContent = `${stillAdjustments[key]}%`;
+      }
+      canvas.style.filter = stillFilter();
+    };
+    editor.querySelectorAll('[data-still-brightness],[data-still-contrast],[data-still-saturation]').forEach(input => input.addEventListener('input', () => { const key = input.dataset.stillBrightness !== undefined ? 'brightness' : input.dataset.stillContrast !== undefined ? 'contrast' : 'saturation'; stillAdjustments[key] = Number(input.value); renderStillAdjustments(); }));
     const box = editor.querySelector('[data-still-crop]'); const resolution = editor.querySelector('[data-still-resolution]');
     const cropActions = editor.querySelector('[data-still-crop-actions]');
     const maskTools = editor.querySelector('[data-still-mask-tools]');
@@ -801,9 +813,9 @@ window.ChzzkVS = window.ChzzkVS || {};
     const getEmojiBounds = operation => { const point = operation.points[0]; const fontSize = Math.max(24, operation.size * 4); inkContext.save(); inkContext.font = `${fontSize}px "Segoe UI Emoji","Apple Color Emoji",sans-serif`; inkContext.textAlign = 'center'; inkContext.textBaseline = 'middle'; const metrics = inkContext.measureText(operation.emoji); inkContext.restore(); const left = Number(metrics.actualBoundingBoxLeft) || fontSize * .5; const right = Number(metrics.actualBoundingBoxRight) || fontSize * .5; const top = Number(metrics.actualBoundingBoxAscent) || fontSize * .5; const bottom = Number(metrics.actualBoundingBoxDescent) || fontSize * .5; return { x: point.x - left, y: point.y - top, width: Math.max(12, left + right), height: Math.max(12, top + bottom) }; };
     const renderEmojiBox = () => { if (!selectedEmoji || !operations.includes(selectedEmoji) || tool !== 'emoji') { emojiBox.hidden = true; return; } const bounds = getEmojiBounds(selectedEmoji); emojiBox.hidden = false; emojiBox.style.left = `${bounds.x / ink.width * 100}%`; emojiBox.style.top = `${bounds.y / ink.height * 100}%`; emojiBox.style.width = `${bounds.width / ink.width * 100}%`; emojiBox.style.height = `${bounds.height / ink.height * 100}%`; };
     const redrawInk = preview => { inkContext.clearRect(0, 0, ink.width, ink.height); operations.forEach(drawOperation); if (preview) drawOperation(preview); renderEmojiBox(); };
-    const snapshotState = () => ({ baseDataUrl, operations: operations.map(operation => ({ ...operation, points: operation.points.map(point => ({ ...point })) })) });
+    const snapshotState = () => ({ baseDataUrl, adjustments: { ...stillAdjustments }, operations: operations.map(operation => ({ ...operation, points: operation.points.map(point => ({ ...point })) })) });
     const rememberState = () => { history.push(snapshotState()); if (history.length > 30) history.shift(); future = []; };
-    const restoreState = async state => { baseDataUrl = state.baseDataUrl; operations = state.operations; selectedEmoji = null; const restored = new Image(); await new Promise((resolve, reject) => { restored.onload = resolve; restored.onerror = reject; restored.src = baseDataUrl; }); canvas.width = restored.naturalWidth; canvas.height = restored.naturalHeight; canvas.getContext('2d').drawImage(restored, 0, 0); ink.width = canvas.width; ink.height = canvas.height; Object.assign(crop, { x: 0, y: 0, w: 1, h: 1 }); canvas.parentElement.style.setProperty('--webp-video-ratio', `${canvas.width} / ${canvas.height}`); canvas.parentElement.style.setProperty('--webp-max-width', `${52 * canvas.width / canvas.height}vh`); redrawInk(); render(); };
+    const restoreState = async state => { baseDataUrl = state.baseDataUrl; operations = state.operations; Object.assign(stillAdjustments, state.adjustments || { brightness: 100, contrast: 100, saturation: 100 }); renderStillAdjustments(); selectedEmoji = null; const restored = new Image(); await new Promise((resolve, reject) => { restored.onload = resolve; restored.onerror = reject; restored.src = baseDataUrl; }); canvas.width = restored.naturalWidth; canvas.height = restored.naturalHeight; canvas.getContext('2d').drawImage(restored, 0, 0); ink.width = canvas.width; ink.height = canvas.height; Object.assign(crop, { x: 0, y: 0, w: 1, h: 1 }); canvas.parentElement.style.setProperty('--webp-video-ratio', `${canvas.width} / ${canvas.height}`); canvas.parentElement.style.setProperty('--webp-max-width', `${52 * canvas.width / canvas.height}vh`); redrawInk(); render(); };
     const updateHistoryButtons = () => { editor.querySelector('[data-still-undo]').disabled = !history.length; editor.querySelector('[data-still-redo]').disabled = !future.length; };
     const closePopovers = () => editor.querySelectorAll('[data-still-pen-list],[data-still-eraser-list],[data-still-cleanup-list],[data-still-shape-list]').forEach(list => { list.hidden = true; });
     const setTool = next => { tool = next; editor.dataset.stillTool = next; editor.querySelector('.chzzk-still-editor').dataset.stillTool = next; const cropping = next === 'crop'; const maskEditing = next === 'background-mask-restore' || next === 'background-mask-remove'; const focusedEditing = cropping || maskEditing; box.hidden = !cropping; resolution.hidden = !cropping; cropActions.hidden = true; maskTools.hidden = !maskEditing; editor.querySelector('.chzzk-still-tools').style.display = focusedEditing ? 'none' : ''; if (cropping) { cropSnapshot = { ...crop }; render(); } editor.querySelectorAll('[data-still-tool]').forEach(button => button.classList.toggle('active', button.dataset.stillTool === next)); editor.querySelector('[data-still-pen-trigger]').classList.toggle('active', next === 'pen' || next === 'highlighter'); editor.querySelector('[data-still-eraser-trigger]').classList.toggle('active', next === 'eraser'); const value = editor.querySelector('[data-still-size-value]'); const input = editor.querySelector('[data-still-size]'); if (input && next === 'background-eraser') input.value = input.max; if (value && input) value.textContent = next === 'emoji' ? `${Number(input.value) * 4}px` : input.value; renderEmojiBox(); };
@@ -1049,9 +1061,9 @@ window.ChzzkVS = window.ChzzkVS || {};
     ink.addEventListener('pointermove', event => { if (!drawing || event.pointerId !== drawing.pointerId) return; const point = inkPoint(event); if (drawing.operation.tool === 'background-mask-restore' || drawing.operation.tool === 'background-mask-remove') { const previous = drawing.operation.points[drawing.operation.points.length - 1]; drawing.operation.points.push(point); applyBackgroundMaskSegment(previous, point, drawing.operation.tool, drawing.operation.size); return; } if (['pen','highlighter','eraser','background-eraser'].includes(drawing.operation.tool)) drawing.operation.points.push(point); else drawing.operation.points[1] = point; redrawInk(drawing.operation); });
     const stopDrawing = () => { if (!drawing) return; const operation = drawing.operation; drawing = null; if (operation.tool === 'background-mask-restore' || operation.tool === 'background-mask-remove') return; if (operation.tool === 'background-eraser') { redrawInk(); removeBrushWithAi([operation.points], operation.size); } else { rememberState(); operations.push(operation); redrawInk(); updateHistoryButtons(); } }; ink.addEventListener('pointerup', stopDrawing); ink.addEventListener('pointercancel', stopDrawing);
     const close = () => { stillAiStatus?.remove(); editor.remove(); }; editor.querySelector('[data-still-close]').addEventListener('click', close); editor.addEventListener('click', event => { if (event.target === editor) close(); });
-    const applyCropNow = async () => { const sx = Math.round(crop.x * canvas.width); const sy = Math.round(crop.y * canvas.height); const sw = Math.max(2, Math.round(crop.w * canvas.width)); const sh = Math.max(2, Math.round(crop.h * canvas.height)); rememberState(); const flattened = document.createElement('canvas'); flattened.width = canvas.width; flattened.height = canvas.height; flattened.getContext('2d').drawImage(canvas, 0, 0); flattened.getContext('2d').drawImage(ink, 0, 0); const output = document.createElement('canvas'); output.width = sw; output.height = sh; output.getContext('2d').drawImage(flattened, sx, sy, sw, sh, 0, 0, sw, sh); baseDataUrl = output.toDataURL('image/png'); canvas.width = sw; canvas.height = sh; canvas.getContext('2d').drawImage(output, 0, 0); ink.width = sw; ink.height = sh; operations = []; selectedEmoji = null; Object.assign(crop, { x: 0, y: 0, w: 1, h: 1 }); canvas.parentElement.style.setProperty('--webp-video-ratio', `${sw} / ${sh}`); canvas.parentElement.style.setProperty('--webp-max-width', `${52 * sw / sh}vh`); redrawInk(); render(); setTool('none'); updateHistoryButtons(); };
+    const applyCropNow = async () => { const sx = Math.round(crop.x * canvas.width); const sy = Math.round(crop.y * canvas.height); const sw = Math.max(2, Math.round(crop.w * canvas.width)); const sh = Math.max(2, Math.round(crop.h * canvas.height)); rememberState(); const flattened = document.createElement('canvas'); flattened.width = canvas.width; flattened.height = canvas.height; const flattenedContext = flattened.getContext('2d'); flattenedContext.filter = stillFilter(); flattenedContext.drawImage(canvas, 0, 0); flattenedContext.filter = 'none'; flattenedContext.drawImage(ink, 0, 0); const output = document.createElement('canvas'); output.width = sw; output.height = sh; output.getContext('2d').drawImage(flattened, sx, sy, sw, sh, 0, 0, sw, sh); baseDataUrl = output.toDataURL('image/png'); Object.assign(stillAdjustments, { brightness: 100, contrast: 100, saturation: 100 }); renderStillAdjustments(); canvas.width = sw; canvas.height = sh; canvas.getContext('2d').drawImage(output, 0, 0); ink.width = sw; ink.height = sh; operations = []; selectedEmoji = null; Object.assign(crop, { x: 0, y: 0, w: 1, h: 1 }); canvas.parentElement.style.setProperty('--webp-video-ratio', `${sw} / ${sh}`); canvas.parentElement.style.setProperty('--webp-max-width', `${52 * sw / sh}vh`); redrawInk(); render(); setTool('none'); updateHistoryButtons(); };
     editor.querySelector('[data-still-cancel]').addEventListener('click', async () => { if (tool === 'crop') { Object.assign(crop, cropSnapshot); render(); setTool('none'); } else if (tool === 'background-mask-restore' || tool === 'background-mask-remove') { const previous = history.pop(); backgroundMaskOriginal = null; if (previous) await restoreState(previous); setTool('none'); updateHistoryButtons(); } else close(); });
-    editor.querySelector('[data-still-apply]').addEventListener('click', async () => { if (tool === 'crop') { await applyCropNow(); return; } if (tool === 'background-mask-restore' || tool === 'background-mask-remove') { refineBackgroundMaskEdges(); commitBaseCanvas(); backgroundMaskOriginal = null; setTool('none'); future = []; updateHistoryButtons(); return; } const output = document.createElement('canvas'); output.width = canvas.width; output.height = canvas.height; const outputContext = output.getContext('2d'); outputContext.drawImage(canvas, 0, 0); outputContext.drawImage(ink, 0, 0); const blob = await new Promise(resolve => output.toBlob(resolve, 'image/png')); const result = { blob, dataUrl: output.toDataURL('image/png'), width: output.width, height: output.height, animated: false }; await onComplete(result); close(); });
+    editor.querySelector('[data-still-apply]').addEventListener('click', async () => { if (tool === 'crop') { await applyCropNow(); return; } if (tool === 'background-mask-restore' || tool === 'background-mask-remove') { refineBackgroundMaskEdges(); commitBaseCanvas(); backgroundMaskOriginal = null; setTool('none'); future = []; updateHistoryButtons(); return; } const output = document.createElement('canvas'); output.width = canvas.width; output.height = canvas.height; const outputContext = output.getContext('2d'); outputContext.filter = stillFilter(); outputContext.drawImage(canvas, 0, 0); outputContext.filter = 'none'; outputContext.drawImage(ink, 0, 0); const blob = await new Promise(resolve => output.toBlob(resolve, 'image/png')); const result = { blob, dataUrl: output.toDataURL('image/png'), width: output.width, height: output.height, animated: false }; await onComplete(result); close(); });
     redrawInk(); render();
   }
 
@@ -1204,7 +1216,6 @@ window.ChzzkVS = window.ChzzkVS || {};
           <button type="button" data-effect-region="blur" data-effect-mode="blur">블러</button><label class="chzzk-effect-compact-slider"><input type="range" min="0" max="8" step="0.5" value="0" data-effect-blur><span>강도 <output data-effect-blur-value>0</output></span></label>
           <button type="button" data-effect-mode="speed">속도 구간</button><label class="chzzk-effect-compact-slider"><input type="range" min="0.25" max="4" step="0.05" value="1" data-effect-speed><span>속도 <output data-effect-speed-value>1×</output></span></label>
           <button type="button" data-effect-region="zoom" data-effect-mode="zoom">영역 클로즈업</button><span class="chzzk-webp-zoom-scale">배율 <output data-effect-zoom-value>1×</output></span>
-          <label class="chzzk-animated-cutout-toggle">배경 제거 (시험)<input type="checkbox" role="switch" data-animated-cutout><span aria-hidden="true"></span></label><button type="button" data-cutout-solid aria-pressed="false">단색 제거</button>
         </div>
         <div class="chzzk-webp-color-effects" ${isEditingResult ? '' : 'hidden'}>
           <label>밝기 <input type="range" min="50" max="150" step="1" value="100" data-effect-brightness><output data-effect-brightness-value>100%</output></label>
@@ -1226,11 +1237,8 @@ window.ChzzkVS = window.ChzzkVS || {};
     canvas.parentElement.style.setProperty('--webp-max-width', `${52 * previewAspect}vh`);
     const savedEffects = isEditingResult ? savedSettings?.effects : null;
     const estimateHistory = (await chrome.storage.local.get('webpEstimateRates')).webpEstimateRates || {};
-    const cutoutToggle = editor.querySelector('[data-animated-cutout]');
-    cutoutToggle.checked = Boolean(savedEffects?.cutout);
     let liveZoomPreviewRect = null;
     const effects = {
-      cutout: Boolean(savedEffects?.cutout), cutoutMode: savedEffects?.cutoutMode || 'ai', cutoutPoint: {x:.5,y:.5},
       blur: Number(savedEffects?.blur) || 0,
       brightness: Number(savedEffects?.brightness) || 100,
       contrast: Number(savedEffects?.contrast) || 100,
@@ -1245,14 +1253,6 @@ window.ChzzkVS = window.ChzzkVS || {};
       centerX: Number.isFinite(Number(savedEffects?.centerX)) ? Number(savedEffects.centerX) : .5,
       centerY: Number.isFinite(Number(savedEffects?.centerY)) ? Number(savedEffects.centerY) : .5
     };
-    cutoutToggle.addEventListener('change', () => { effects.cutout = cutoutToggle.checked; });
-    const solidButton = editor.querySelector('[data-cutout-solid]');
-    const syncSolid = () => { solidButton.disabled = !effects.cutout; solidButton.classList.toggle('active', effects.cutoutMode === 'solid'); solidButton.setAttribute('aria-pressed', String(effects.cutoutMode === 'solid')); };
-    cutoutToggle.addEventListener('change', syncSolid);
-    syncSolid();
-    solidButton.addEventListener('click', () => { effects.cutoutMode = effects.cutoutMode === 'solid' ? 'ai' : 'solid'; effects.cutout = true; cutoutToggle.checked = true; syncSolid(); });
-    editor.querySelector('[data-effect-reset]').addEventListener('click', () => { effects.cutoutMode = 'ai'; syncSolid(); });
-    editor.querySelector('[data-effect-reset]').addEventListener('click', () => { effects.cutout=false;effects.cutoutPoint={x:.5,y:.5};cutoutToggle.checked=false;syncSolid(); });
     const cloneEffectRect = rect => ({ x: rect.x, y: rect.y, w: rect.w, h: rect.h });
     const normalizeEffectSegments = (kind, saved) => Array.isArray(saved) && saved.length ? saved.map(segment => ({ ...segment, rect: segment.rect ? cloneEffectRect(segment.rect) : undefined })) : [{ start: 0, end: 1, value: kind === 'blur' ? effects.blur : kind === 'speed' ? effects.speed : 1, ...(kind === 'blur' ? { rect: cloneEffectRect(effects.blurRect) } : kind === 'zoom' ? { rect: cloneEffectRect(effects.zoomRect) } : {}) }];
     const effectSegments = { blur: normalizeEffectSegments('blur', savedEffects?.segments?.blur), speed: normalizeEffectSegments('speed', savedEffects?.segments?.speed), zoom: normalizeEffectSegments('zoom', savedEffects?.segments?.zoom) };
@@ -1513,7 +1513,7 @@ window.ChzzkVS = window.ChzzkVS || {};
       const estimateDuration = isEditingResult ? initialStartAgo - initialEndAgo : selectedDuration;
       const estimateFrameCount = Math.max(2, Math.ceil(estimateDuration * estimateFps));
       const estimatePixels = estimateWidth * estimateHeight * estimateFrameCount;
-      const rate = estimateHistory[effects.cutout ? 'cutout' : 'normal'];
+      const rate = estimateHistory.normal;
       const lowMb = estimatePixels * (rate ? rate * .65 : .08) / 1024 / 1024; const highMb = estimatePixels * (rate ? rate * 1.4 : .35) / 1024 / 1024;
       sizeLabel.textContent = `예상 ${lowMb.toFixed(1)}~${highMb.toFixed(1)}MB${rate ? ' · 이전 결과 기준' : ''}`;
       sizeLabel.title = '실제 압축 결과로 보정한 참고 범위입니다. 배경·효과·중복 프레임에 따라 달라집니다. 속도 변경은 프레임 수를 줄이지 않습니다.';
@@ -1723,7 +1723,6 @@ window.ChzzkVS = window.ChzzkVS || {};
       const frameSignatures = new Set();
       let jobCancelled = false;
       const liveJobAbort = new AbortController(); let liveFrameIterator = null;
-      const cutoutTracker = effects.cutout ? new globalThis.LiveShotAnimatedCutout(effects.cutoutPoint, () => jobCancelled, message => updateTaskProgress(message, null), effects.cutoutMode) : null;
       create.disabled = true; editor.querySelectorAll('input,select,button').forEach(el => { if (el !== create && el !== minimizeButton && el !== closeButton && el !== start && el !== end) el.disabled = true; });
       editor.classList.add('chzzk-webp-busy');
       minimizeButton.hidden = false; taskStartedAt = Date.now(); clearInterval(elapsedTimer); elapsedTimer = setInterval(renderTaskProgress, 1000);
@@ -1772,7 +1771,6 @@ window.ChzzkVS = window.ChzzkVS || {};
           frameCtx.drawImage(bitmap, zoomX, zoomY, zoomWidth, zoomHeight, 0, 0, outWidth, outHeight); frameCtx.restore();
           const blurSegment = segmentAt('blur', effectProgress); if (blurSegment?.value > 0) { const rect = blurSegment.rect; const regionX = rect.x * outWidth; const regionY = rect.y * outHeight; const regionW = rect.w * outWidth; const regionH = rect.h * outHeight; frameCtx.save(); frameCtx.beginPath(); frameCtx.rect(regionX, regionY, regionW, regionH); frameCtx.clip(); frameCtx.filter = `${effectFilter()} blur(${blurSegment.value}px)`; frameCtx.drawImage(bitmap, zoomX, zoomY, zoomWidth, zoomHeight, 0, 0, outWidth, outHeight); frameCtx.restore(); }
           if (isLiveSource && !serverLive) bitmap.close();
-          if (cutoutTracker) await cutoutTracker.apply(frameCanvas, effectProgress * duration);
           const frameData = new Uint8Array(frameCtx.getImageData(0, 0, outWidth, outHeight).data);
           let signature = 2166136261;
           const sampleStep = Math.max(4, Math.floor(frameData.length / 2048 / 4) * 4);
@@ -1846,7 +1844,7 @@ window.ChzzkVS = window.ChzzkVS || {};
         const encodedFrameCount = workerResult.frameCount;
         const finalWidth = workerResult.width || outWidth; const finalHeight = workerResult.height || outHeight;
         const blob = new Blob([bytes], { type: 'image/webp' });
-        const rateKey = effects.cutout ? 'cutout' : 'normal';
+        const rateKey = 'normal';
         const measuredRate = blob.size / Math.max(1, finalWidth * finalHeight * encodedFrameCount);
         if (Number.isFinite(measuredRate) && measuredRate > 0) {
           estimateHistory[rateKey] = estimateHistory[rateKey] ? estimateHistory[rateKey] * .3 + measuredRate * .7 : measuredRate;
@@ -1874,7 +1872,6 @@ window.ChzzkVS = window.ChzzkVS || {};
         }
       } finally {
         liveJobAbort.abort(); await liveFrameIterator?.return().catch(() => {});
-        cutoutTracker?.dispose();
         editor.classList.remove('chzzk-webp-busy');
         clearInterval(elapsedTimer);
         if (!editor.isConnected) releaseEditorCache();
@@ -2262,7 +2259,7 @@ window.ChzzkVS = window.ChzzkVS || {};
     let dcconPosition = 'after';
 
     const savedDestinations = await chrome.storage.sync.get(['galleryDestinations', 'selectedGalleryUrl', 'dcconFavorites', 'dcconFolders', 'dcconFolderCovers']);
-    const savedDcconPreviews = await chrome.storage.local.get({ dcconPreviewCache: {}, dcconFavorites: null, dcconFolders: null, dcconFolderCovers: null, dcconRecentIds: [] });
+    const savedDcconPreviews = await chrome.storage.local.get({ dcconPreviewCache: {}, dcconFavorites: null, dcconFolders: null, dcconFolderCovers: null, dcconPackageSettings: {}, dcconRecentIds: [], dcconLivePackages: [] });
     const dcconPreviewCache = savedDcconPreviews.dcconPreviewCache || {};
     if (Array.isArray(savedDestinations.galleryDestinations) && savedDestinations.galleryDestinations.length) {
       currentDestList = savedDestinations.galleryDestinations.filter(item => item?.name && item?.url);
@@ -2273,25 +2270,230 @@ window.ChzzkVS = window.ChzzkVS || {};
       ? savedDestinations.selectedGalleryUrl : currentDestList[0].url;
     activeDest = currentDestList.find(item => item.url === currentSelectedUrl) || currentDestList[0];
     dcconFavorites = Array.isArray(savedDcconPreviews.dcconFavorites) ? savedDcconPreviews.dcconFavorites : (Array.isArray(savedDestinations.dcconFavorites) ? savedDestinations.dcconFavorites : []);
-    dcconFolders = Array.isArray(savedDcconPreviews.dcconFolders) && savedDcconPreviews.dcconFolders.length ? savedDcconPreviews.dcconFolders : (Array.isArray(savedDestinations.dcconFolders) && savedDestinations.dcconFolders.length ? savedDestinations.dcconFolders : ['기본']);
+    dcconFolders = Array.isArray(savedDcconPreviews.dcconFolders) ? savedDcconPreviews.dcconFolders : (Array.isArray(savedDestinations.dcconFolders) ? savedDestinations.dcconFolders : ['기본']);
+    const priorFolderCount = dcconFolders.length;
+    dcconFolders = dcconFolders.filter(folder => folder !== '디시콘 목록' && dcconFavorites.some(item => (item.folder || '기본') === folder));
+    if (dcconFolders.length !== priorFolderCount || dcconFavorites.some(item => item.folder === '디시콘 목록')) {
+      dcconFavorites = dcconFavorites.filter(item => item.folder !== '디시콘 목록');
+      await chrome.storage.local.set({ dcconFolders, dcconFavorites });
+    }
+    let dcconPackageSettings = savedDcconPreviews.dcconPackageSettings && typeof savedDcconPreviews.dcconPackageSettings === 'object' ? savedDcconPreviews.dcconPackageSettings : {};
     const dcconFolderCovers = savedDcconPreviews.dcconFolderCovers && typeof savedDcconPreviews.dcconFolderCovers === 'object' ? savedDcconPreviews.dcconFolderCovers : (savedDestinations.dcconFolderCovers && typeof savedDestinations.dcconFolderCovers === 'object' ? savedDestinations.dcconFolderCovers : {});
     const getFolderCover = folder => dcconFavorites.find(item => (item.folder || '기본') === folder)?.url || '';
+    let liveDcconPackages = Array.isArray(savedDcconPreviews.dcconLivePackages) ? savedDcconPreviews.dcconLivePackages.filter(pack => pack && pack.package_idx && Array.isArray(pack.items)) : [];
+    const getOrderedLiveDcconPackages = () => liveDcconPackages
+      .filter(pack => dcconPackageSettings[String(pack.package_idx)]?.enabled !== false)
+      .map((pack, index) => ({ pack, index, order: Number(dcconPackageSettings[String(pack.package_idx)]?.order) }))
+      .sort((a, b) => (Number.isFinite(a.order) ? a.order : a.index) - (Number.isFinite(b.order) ? b.order : b.index) || a.index - b.index)
+      .map(entry => entry.pack);
+    if (!liveDcconPackages.length) {
+      const cachedPackages = new Map();
+      for (const item of dcconFavorites) {
+        const packageId = String(item.package_idx || '');
+        if (!packageId || !item.url) continue;
+        if (!cachedPackages.has(packageId)) cachedPackages.set(packageId, { package_idx: packageId, name: item.packageTitle || item.name || '디시콘', creator: item.creator || '', items: [] });
+        cachedPackages.get(packageId).items.push({ ...item, package_idx: packageId, detail: String(item.detail || ''), packageTitle: item.packageTitle || item.name || '디시콘' });
+      }
+      liveDcconPackages = [...cachedPackages.values()];
+    }
+    if (liveDcconPackages.length) {
+      const knownDcconUrls = new Set(dcconFavorites.map(item => item.url));
+      for (const pack of liveDcconPackages) for (const item of pack.items) if (item?.url && !knownDcconUrls.has(item.url)) {
+        dcconFavorites.push({ ...item, id: item.id || `dccon_${pack.package_idx}_${item.detail}`, package_idx: String(pack.package_idx), packageTitle: item.packageTitle || pack.name, folder: '디시콘', favorite: false });
+        knownDcconUrls.add(item.url);
+      }
+    }
+    let dcconLoadError = '';
+    const attachDcconPreview = image => {
+      if (!image) return;
+      const item = { url: image.dataset.dcconPreviewUrl || '', backupUrl: image.dataset.dcconPreviewBackup || '' };
+      const urls = [dcconPreviewCache[item.url], item.url, item.backupUrl].filter((url, index, all) => url && all.indexOf(url) === index);
+      let index = 1;
+      let backgroundTried = false;
+      image.referrerPolicy = 'no-referrer';
+      image.onerror = async () => {
+        if (index < urls.length) { image.src = urls[index++]; return; }
+        if (backgroundTried || !item.url) { image.onerror = null; return; }
+        backgroundTried = true;
+        try {
+          const result = await chrome.runtime.sendMessage({ type: 'FETCH_DCCON_PREVIEW', url: item.url });
+          if (result?.ok && result.dataUrl) {
+            dcconPreviewCache[item.url] = result.dataUrl;
+            await chrome.storage.local.set({ dcconPreviewCache });
+            image.onerror = null;
+            image.src = result.dataUrl;
+          }
+        } catch (_) { image.onerror = null; }
+      };
+      if (urls.length) image.src = urls[0];
+    };
+    let liveDcconLoadPromise = null;
+    const loadLiveDccons = () => {
+      if (liveDcconLoadPromise) return liveDcconLoadPromise;
+      const task = (async () => {
+        const result = await chrome.runtime.sendMessage({ type: 'SYNC_DCCON_LIBRARY', galleryUrl: currentSelectedUrl });
+        if (!result?.ok || !Array.isArray(result.data?.packages)) throw new Error(result?.error || '디시콘 목록을 불러오지 못했습니다.');
+        liveDcconPackages = result.data.packages;
+        dcconFavorites = result.data.dcconFavorites;
+        dcconFolders = result.data.dcconFolders;
+        dcconPackageSettings = result.data.dcconPackageSettings;
+        dcconLoadError = '';
+        const status = modalOverlay?.querySelector('#chzzk-live-dccon-save-status');
+        if (status) status.textContent = `${liveDcconPackages.reduce((sum, pack) => sum + pack.items.length, 0)}개 목록 저장 완료`;
+        renderDirectLiveDcconPicker();
+      })();
+      liveDcconLoadPromise = task;
+      task.finally(() => { if (liveDcconLoadPromise === task) liveDcconLoadPromise = null; }).catch(() => {});
+      return task;
+    };
+    const cacheLiveDcconPreviews = async items => {
+      let saved = 0;
+      let failed = 0;
+      const status = modalOverlay?.querySelector('#chzzk-live-dccon-save-status');
+      for (let offset = 0; offset < items.length; offset += 4) {
+        const batch = items.slice(offset, offset + 4);
+        const results = await Promise.all(batch.map(item => chrome.runtime.sendMessage({ type: 'FETCH_DCCON_PREVIEW', url: item.url }).catch(() => null)));
+        for (let index = 0; index < results.length; index++) {
+          if (results[index]?.ok && results[index].dataUrl) { dcconPreviewCache[batch[index].url] = results[index].dataUrl; saved++; }
+          else failed++;
+        }
+        if (saved) await chrome.storage.local.set({ dcconPreviewCache });
+        if (status) status.textContent = `미리보기 저장 ${Math.min(offset + batch.length, items.length)}/${items.length} · 성공 ${saved}${failed ? ` · 실패 ${failed}` : ''}`;
+      }
+      if (status) status.textContent = `자동 등록 완료 · 미리보기 ${saved}개 저장${failed ? ` · ${failed}개 실패` : ''}`;
+    };
+    const addLiveDcconToDraft = async (chosen, button, panel) => {
+      if (!chosen) return;
+      const existing = dcconFavorites.find(item => item.url === chosen.url || (String(item.detail || '') === chosen.detail && String(item.package_idx || '') === chosen.package_idx));
+      const registered = existing || { ...chosen, id: `dccon_${chosen.package_idx}_${chosen.detail}`, folder: '디시콘', favorite: false };
+      const status = modalOverlay.querySelector('#chzzk-live-dccon-save-status');
+      if (status) status.textContent = '디시콘 저장 중…';
+      button.disabled = true;
+      try {
+        if (!existing) dcconFavorites.push(registered);
+        if (!dcconFolders.includes('디시콘')) dcconFolders.push('디시콘');
+        await chrome.storage.local.set({ dcconFavorites, dcconFolders, dcconPackageSettings });
+        selectedDccons.push(registered);
+        const preview = await chrome.runtime.sendMessage({ type: 'FETCH_DCCON_PREVIEW', url: chosen.url }).catch(() => null);
+        if (preview?.ok && preview.dataUrl) {
+          dcconPreviewCache[chosen.url] = preview.dataUrl;
+          await chrome.storage.local.set({ dcconPreviewCache });
+        }
+        if (status) status.textContent = '디시콘 저장 완료';
+      } catch (error) {
+        if (status) status.textContent = `저장 실패: ${error?.message || '브라우저 저장소 오류'}`;
+        button.disabled = false;
+        return;
+      }
+      chrome.storage.local.get({ dcconRecentIds: [] }).then(data => chrome.storage.local.set({ dcconRecentIds: [chosen.id, ...(Array.isArray(data.dcconRecentIds) ? data.dcconRecentIds : []).filter(id => id !== chosen.id)].slice(0, 48) }));
+      renderSelectedDccons(); syncDraftToStorage(); panel.hidden = true;
+      modalOverlay.querySelectorAll('[data-dccon-panel]').forEach(folderPanel => { folderPanel.style.display = 'none'; });
+      bodyTextarea.focus();
+    };
+    const renderLiveDcconItems = (pack, page = 0, targetPanel = null) => {
+      const panel = targetPanel || modalOverlay.querySelector('#chzzk-live-dccon-package-items');
+      if (!panel || !pack) return;
+      const pageSize = 24;
+      const pages = Math.max(1, Math.ceil(pack.items.length / pageSize));
+      const currentPage = Math.max(0, Math.min(pages - 1, page));
+      const start = currentPage * pageSize;
+      const items = pack.items.slice(start, start + pageSize);
+      panel.hidden = false;
+      panel.dataset.page = String(currentPage); panel.dataset.pages = String(pages);
+      panel.innerHTML = '<div style="display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;">' +
+        items.map((item,index) => { const dcIndex = dcconFavorites.findIndex(saved => saved.url === item.url); return '<button type="button" data-add-dccon="' + dcIndex + '" data-dccon-page-item="' + Math.floor((start + index) / pageSize) + '" title="' + UTILS.escapeHtml(item.name) + '" style="display:block;width:100%;height:76px;box-sizing:border-box;padding:2px;border:1px solid #3d4350;border-radius:6px;background:#0f1115;cursor:pointer;"><img data-dccon-preview-url="' + UTILS.escapeHtml(item.url) + '" data-dccon-preview-backup="' + UTILS.escapeHtml(item.previewBackupUrl) + '" alt="' + UTILS.escapeHtml(item.name) + '" style="display:block;width:100%;height:100%;object-fit:contain;"></button>'; }).join('') + '</div>' +
+        (pages > 1 ? '<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-top:9px;"><button type="button" data-live-dccon-page="-1" ' + (currentPage === 0 ? 'disabled' : '') + '>‹</button><span>' + (currentPage + 1) + '/' + pages + '</span><button type="button" data-live-dccon-page="1" ' + (currentPage >= pages - 1 ? 'disabled' : '') + '>›</button></div>' : '');
+      panel.querySelectorAll('[data-dccon-preview-url]').forEach(attachDcconPreview);
+      panel.querySelectorAll('[data-add-dccon]').forEach(button => button.addEventListener('click', event => {
+        event.preventDefault(); event.stopPropagation();
+        const item = dcconFavorites[Number(button.dataset.addDccon)];
+        if (!item) return;
+        selectedDccons.push(item);
+        chrome.storage.local.get({ dcconRecentIds: [] }).then(data => chrome.storage.local.set({ dcconRecentIds: [item.id, ...(Array.isArray(data.dcconRecentIds) ? data.dcconRecentIds : []).filter(id => id !== item.id)].slice(0, 48) }));
+        renderSelectedDccons(); syncDraftToStorage(); panel.hidden = true;
+        modalOverlay.querySelectorAll('[data-dccon-panel]').forEach(folderPanel => { folderPanel.style.display = 'none'; });
+        bodyTextarea.focus();
+      }));
+      panel.querySelectorAll('[data-live-dccon-page]').forEach(button => button.addEventListener('click', () => renderLiveDcconItems(pack, currentPage + Number(button.dataset.liveDcconPage), panel)));
+    };
+    const renderLiveDcconPackages = () => {
+      const container = modalOverlay?.querySelector('#chzzk-live-dccon-packages');
+      if (!container) return;
+      const refresh = '<button type="button" data-live-dccon-refresh style="flex:0 0 auto;">목록 새로고침</button>';
+      if (dcconLoadError) { container.innerHTML = refresh + '<small style="align-self:center;">' + UTILS.escapeHtml(dcconLoadError) + '</small>'; return; }
+      const packages = getOrderedLiveDcconPackages();
+      const safe = UTILS.escapeHtml;
+      container.style.display = 'flex'; container.style.alignItems = 'center'; container.style.gap = '4px'; container.style.overflow = 'hidden';
+      if (!packages.length) {
+        container.innerHTML = refresh + '<small style="align-self:center;">' + (liveDcconPackages.length ? '사용으로 설정된 디시콘이 없습니다.' : '아직 불러온 목록이 없습니다.') + '</small>';
+        const panel = modalOverlay.querySelector('#chzzk-live-dccon-package-items');
+        if (panel) { panel.hidden = false; panel.innerHTML = liveDcconPackages.length ? '<small>설정에서 사용할 디시콘을 선택해 주세요.</small>' : ''; }
+        return;
+      }
+      container.innerHTML = refresh + '<button type="button" data-live-dccon-scroll="-1" aria-label="왼쪽으로 이동">‹</button><div data-live-dccon-strip style="display:flex;gap:4px;overflow-x:auto;scroll-behavior:smooth;flex:1;scrollbar-width:none;">' +
+        packages.map((pack,index) => '<button type="button" data-live-dccon-package="' + index + '" title="' + safe(pack.name) + '" style="flex:0 0 58px;width:58px;height:58px;padding:2px;border:1px solid #444a58;border-radius:3px;background:#15171d;cursor:pointer;"><img data-dccon-preview-url="' + safe(pack.items[0].url) + '" data-dccon-preview-backup="' + safe(pack.items[0].previewBackupUrl) + '" alt="' + safe(pack.name) + '" style="width:100%;height:100%;object-fit:contain;"></button>').join('') +
+        '</div><button type="button" data-live-dccon-scroll="1" aria-label="오른쪽으로 이동">›</button>';
+      container.querySelectorAll('[data-dccon-preview-url]').forEach(attachDcconPreview);
+      container.querySelectorAll('[data-live-dccon-scroll]').forEach(button => button.addEventListener('click', () => container.querySelector('[data-live-dccon-strip]')?.scrollBy({ left: Number(button.dataset.liveDcconScroll) * 250, behavior: 'smooth' })));
+      const packageButtons = [...container.querySelectorAll('[data-live-dccon-package]')];
+      packageButtons.forEach(button => button.addEventListener('click', () => {
+        packageButtons.forEach(item => { item.style.borderColor = item === button ? '#7c8cff' : '#444a58'; });
+        renderLiveDcconItems(packages[Number(button.dataset.liveDcconPackage)], 0);
+      }));
+      if (packages.length) {
+        packageButtons[0].style.borderColor = '#7c8cff';
+        renderLiveDcconItems(packages[0], 0);
+      }
+    };
+    const renderDirectLiveDcconPicker = () => {
+      const strip = modalOverlay?.querySelector('[data-folder-strip]');
+      if (!strip || !liveDcconPackages.length) return;
+      strip.querySelectorAll('[data-live-dccon-package-key]').forEach(button => button.remove());
+      const itemPanel = document.createElement('div');
+      itemPanel.id = 'chzzk-live-dccon-items';
+      itemPanel.hidden = true;
+      itemPanel.style.cssText = 'position:fixed;z-index:100000;box-sizing:border-box;padding:10px;background:#101216;border:1px solid #3d4350;border-radius:0 0 9px 9px;box-shadow:0 10px 24px rgba(0,0,0,.38);overflow:auto;pointer-events:auto;';
+      modalOverlay.appendChild(itemPanel);
+      getOrderedLiveDcconPackages().forEach(pack => {
+        const icon = document.createElement('button');
+        icon.type = 'button'; icon.className = 'chzzk-tk-btn chzzk-tk-btn-sm'; icon.title = pack.name;
+        icon.dataset.liveDcconPackageKey = pack.package_idx;
+        icon.style.cssText = 'width:44px;height:44px;min-width:44px;padding:3px;border:0;background:transparent;box-shadow:none;';
+        const image = document.createElement('img');
+        image.dataset.dcconPreviewUrl = pack.coverUrl || pack.items[0].packageCoverUrl || pack.items[0].url; image.dataset.dcconPreviewBackup = pack.items[0].previewBackupUrl || '';
+        image.alt = pack.name; image.style.cssText = 'width:100%;height:100%;object-fit:contain;border-radius:5px;';
+        icon.appendChild(image);
+        icon.addEventListener('click', () => {
+          const wasOpen = !itemPanel.hidden && itemPanel.dataset.package === pack.package_idx;
+          modalOverlay.querySelectorAll('[data-dccon-panel]').forEach(folderPanel => { folderPanel.style.display = 'none'; });
+          itemPanel.hidden = true;
+          if (wasOpen) return;
+          const rect = icon.getBoundingClientRect(); const modalRect = modal.getBoundingClientRect();
+          itemPanel.style.left = `${modalRect.left}px`; itemPanel.style.top = `${rect.bottom + 6}px`;
+          itemPanel.style.width = `${modalRect.width}px`; itemPanel.style.maxHeight = `${Math.max(120, window.innerHeight - rect.bottom - 18)}px`;
+          itemPanel.dataset.package = pack.package_idx; itemPanel.hidden = false;
+          renderLiveDcconItems(pack, 0, itemPanel);
+        });
+        const firstManualFolder = strip.querySelector('[data-dccon-folder]:not([data-dccon-folder="__recent__"]):not([data-dccon-folder="__favorites__"]):not([data-dccon-folder="__live__"])');
+        if (firstManualFolder) strip.insertBefore(icon, firstManualFolder); else strip.appendChild(icon);
+        attachDcconPreview(image);
+      });
+    };
     const renderDcconPicker = () => {
       const pageSize = 24;
       const recentIds = Array.isArray(savedDcconPreviews.dcconRecentIds) ? savedDcconPreviews.dcconRecentIds : [];
-      const allEntries = dcconFavorites.map((item, dcIndex) => ({ item, dcIndex }));
+      const allEntries = dcconFavorites.map((item, dcIndex) => ({ item, dcIndex })).filter(entry => !entry.item.package_idx || dcconPackageSettings[String(entry.item.package_idx)]?.enabled !== false);
       const smileIcon = '<svg viewBox="0 0 40 40" aria-hidden="true" style="width:100%;height:100%;display:block"><circle cx="20" cy="20" r="18" fill="#b8bdc7"/><circle cx="14" cy="16" r="2.2" fill="#50545c"/><circle cx="26" cy="16" r="2.2" fill="#50545c"/><path d="M12 23.5c2.2 4.2 5.1 6.2 8 6.2s5.8-2 8-6.2" fill="none" stroke="#50545c" stroke-width="2.6" stroke-linecap="round"/></svg>';
       const starIcon = '<svg viewBox="0 0 40 40" aria-hidden="true" style="width:100%;height:100%;display:block"><rect x="2" y="2" width="36" height="36" rx="8" fill="#343944"/><path d="m20 7.5 3.8 7.8 8.6 1.2-6.2 6 1.5 8.5-7.7-4-7.7 4 1.5-8.5-6.2-6 8.6-1.2z" fill="#ffd45c" stroke="#fff0a6" stroke-width="1" stroke-linejoin="round"/></svg>';
-      const pickerFolders = [{ key: '__recent__', label: '최근 사용', icon: smileIcon, entries: recentIds.map(id => allEntries.find(entry => entry.item.id === id)).filter(Boolean) }, { key: '__favorites__', label: '즐겨찾기', icon: starIcon, entries: allEntries.filter(entry => entry.item.favorite) }, ...dcconFolders.map(folder => ({ key: folder, label: folder, cover: getFolderCover(folder), entries: allEntries.filter(entry => (entry.item.folder || '기본') === folder) }))];
-      const arrows = pickerFolders.length > 6;
-      const folderButtons = pickerFolders.map(folder => `<button type="button" class="chzzk-tk-btn chzzk-tk-btn-sm" data-dccon-folder="${UTILS.escapeHtml(folder.key)}" title="${UTILS.escapeHtml(folder.label)}" style="width:44px;height:44px;min-width:44px;padding:3px;">${folder.icon || (folder.cover ? `<img src="${UTILS.escapeHtml(dcconPreviewCache[folder.cover] || folder.cover)}" alt="${UTILS.escapeHtml(folder.label)}" style="width:100%;height:100%;object-fit:contain;border-radius:5px;">` : '📁')}</button>`).join('');
+      const pickerFolders = [{ key: '__recent__', label: '최근 사용', icon: smileIcon, entries: recentIds.map(id => allEntries.find(entry => entry.item.id === id)).filter(Boolean) }, { key: '__favorites__', label: '즐겨찾기', icon: starIcon, entries: allEntries.filter(entry => entry.item.favorite) }, ...dcconFolders.filter(folder => folder !== '디시콘' && folder !== '디시콘 목록').map(folder => ({ key: folder, label: folder, cover: getFolderCover(folder), entries: allEntries.filter(entry => (entry.item.folder || '기본') === folder) }))];
+      const folderButtons = pickerFolders.map(folder => `<button type="button" class="chzzk-tk-btn chzzk-tk-btn-sm" data-dccon-folder="${UTILS.escapeHtml(folder.key)}" title="${UTILS.escapeHtml(folder.label)}" style="width:44px;height:44px;min-width:44px;padding:0;border:0;background:transparent;box-shadow:none;">${folder.icon || (folder.cover ? `<img src="${UTILS.escapeHtml(dcconPreviewCache[folder.cover] || folder.cover)}" alt="${UTILS.escapeHtml(folder.label)}" style="width:100%;height:100%;object-fit:contain;border-radius:5px;">` : '📁')}</button>`).join('');
       const panels = pickerFolders.map(folder => {
         const entries = folder.entries;
         const pages = Math.max(1, Math.ceil(entries.length / pageSize));
         const items = entries.map((entry, localIndex) => `<button type="button" data-add-dccon="${entry.dcIndex}" data-dccon-page-item="${Math.floor(localIndex / pageSize)}" title="${UTILS.escapeHtml(entry.item.name)}" style="display:${localIndex < pageSize ? 'block' : 'none'};width:100%;height:76px;box-sizing:border-box;padding:2px;border:1px solid #3d4350;border-radius:6px;background:#0f1115;cursor:pointer;"><img src="${UTILS.escapeHtml(dcconPreviewCache[entry.item.url] || entry.item.url)}" alt="${UTILS.escapeHtml(entry.item.name)}" style="display:block;width:100%;height:100%;object-fit:contain;"></button>`).join('');
-        return `<div data-dccon-panel="${UTILS.escapeHtml(folder.key)}" data-page="0" data-pages="${pages}" style="display:none;position:absolute;left:0;top:50px;width:520px;max-height:380px;overflow:auto;box-sizing:border-box;padding:10px;background:#171a1f;border:1px solid #5965d8;border-radius:9px;box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:20;"><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:7px;">${items}</div>${pages > 1 ? `<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-top:9px;"><button type="button" data-dccon-page-prev>‹</button><span data-dccon-page-label>1 / ${pages}</span><button type="button" data-dccon-page-next>›</button></div>` : ''}</div>`;
+        return `<div data-dccon-panel="${UTILS.escapeHtml(folder.key)}" data-page="0" data-pages="${pages}" style="display:none;position:absolute;left:0;top:50px;width:520px;max-height:380px;overflow:auto;box-sizing:border-box;padding:10px;background:#171a1f;border:0;border-radius:0;box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:20;"><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:7px;">${items}</div>${pages > 1 ? `<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-top:9px;"><button type="button" data-dccon-page-prev>‹</button><span data-dccon-page-label>1 / ${pages}</span><button type="button" data-dccon-page-next>›</button></div>` : ''}</div>`;
       }).join('');
-      return `<div class="chzzk-dccon-folder-wrap" style="position:relative;display:flex;align-items:center;gap:5px;max-width:390px;">${arrows ? '<button type="button" data-folder-scroll="-1" style="min-width:28px;height:44px;">‹</button>' : ''}<div data-folder-strip style="display:flex;gap:6px;overflow:hidden;scroll-behavior:smooth;">${folderButtons}</div>${arrows ? '<button type="button" data-folder-scroll="1" style="min-width:28px;height:44px;">›</button>' : ''}${panels}</div>`;
+      return `<div class="chzzk-dccon-folder-wrap" style="position:relative;display:flex;align-items:center;max-width:390px;min-width:0;"><div data-folder-strip style="display:flex;flex:1;min-width:0;gap:6px;overflow-x:auto;overflow-y:hidden;scroll-behavior:smooth;scrollbar-width:none;">${folderButtons}</div>${panels}</div>`;
     };
 
     if (captureResult && (captureResult.blob || captureResult.dataUrl)) {
@@ -2347,11 +2549,6 @@ window.ChzzkVS = window.ChzzkVS || {};
             `}
           </div>
 
-          <details style="margin-top:8px">
-            <summary style="cursor:pointer;color:#aeb4c0">플레이어 진단</summary>
-            <button type="button" class="chzzk-tk-btn chzzk-tk-btn-sm" id="chzzk-player-diagnose">진단 실행 / 새로고침</button>
-            <textarea id="chzzk-player-diagnostic-result" readonly aria-label="플레이어 진단 결과" placeholder="진단 실행을 누르면 결과가 표시됩니다. 결과를 복사해서 보내주세요." style="display:block;box-sizing:border-box;width:100%;height:220px;margin-top:6px;background:#101114;color:#ddd;border:1px solid #454950;padding:8px"></textarea>
-          </details>
           <!-- 게시판 관리는 확장 설정 팝업에서만 제공합니다.
           <div class="chzzk-tk-form-group">
             <div class="chzzk-tk-field-head">
@@ -2406,7 +2603,7 @@ window.ChzzkVS = window.ChzzkVS || {};
             <div class="chzzk-tk-field-head">
               <span class="chzzk-tk-form-label">📄 본문 내용</span>
             </div>
-            <div id="chzzk-body-composer" style="display:flex;flex-direction:column;border:1px solid #3d4350;border-radius:9px;background:#101216;overflow:hidden;">
+            <div id="chzzk-body-composer" style="display:flex;flex-direction:column;border:1px solid #3d4350;border-radius:9px;background:#101216;overflow:visible;">
               <textarea class="chzzk-tk-textarea chzzk-tk-gallery-body-textarea" id="chzzk-gallery-body" placeholder="본문 내용 또는 디시콘을 입력하세요" style="border:0;border-radius:0;background:transparent;" required>${UTILS.escapeHtml(defaultBody)}</textarea>
               <div id="chzzk-selected-dccons" style="position:relative;display:flex;gap:6px;flex-wrap:wrap;padding:8px 30px 8px 10px;transition:transform .22s ease;"></div>
             </div>
@@ -2461,6 +2658,11 @@ window.ChzzkVS = window.ChzzkVS || {};
     };
 
     document.body.appendChild(modalOverlay);
+    if (liveDcconPackages.length) {
+      renderDirectLiveDcconPicker();
+      chrome.storage.local.set({ dcconLivePackages: liveDcconPackages, dcconFavorites }).catch(() => {});
+    }
+    else loadLiveDccons().catch(error => { dcconLoadError = error.message || '디시콘 목록을 불러오지 못했습니다.'; showToast(dcconLoadError); }).finally(() => chrome.runtime.sendMessage({ type: 'RELEASE_DCCON_CONTEXT' }).catch(() => {}));
 
     // 헤더를 잡고 작성창을 화면 안에서 자유롭게 이동할 수 있게 합니다.
     const modal = modalOverlay.querySelector('.chzzk-tk-gallery-modal');
@@ -2477,6 +2679,18 @@ window.ChzzkVS = window.ChzzkVS || {};
         panel.style.width = `${modalRect.width}px`;
         panel.style.maxHeight = `${Math.max(100, window.innerHeight - rect.bottom - 18)}px`;
       });
+      const livePanel = modalOverlay.querySelector('#chzzk-live-dccon-items');
+      if (livePanel && !livePanel.hidden) {
+        const button = modal.querySelector(`[data-live-dccon-package-key="${CSS.escape(livePanel.dataset.package || '')}"]`);
+        if (button) {
+          const rect = button.getBoundingClientRect();
+          const modalRect = modal.getBoundingClientRect();
+          livePanel.style.left = `${modalRect.left}px`;
+          livePanel.style.top = `${rect.bottom + 6}px`;
+          livePanel.style.width = `${modalRect.width}px`;
+          livePanel.style.maxHeight = `${Math.max(100, window.innerHeight - rect.bottom - 18)}px`;
+        }
+      }
     };
     let dragState = null;
     dragHandle.addEventListener('pointerdown', (event) => {
@@ -2518,27 +2732,49 @@ window.ChzzkVS = window.ChzzkVS || {};
     let suppressDcconClickUntil = 0;
     const renderSelectedDccons = () => {
       selectedDcconList.innerHTML = selectedDccons.map((item, index) => `<button type="button" data-remove-dccon="${index}" title="클릭하여 제거 · 끌어서 이동" style="width:72px;height:72px;padding:2px;border:0;border-radius:7px;background:#101114;cursor:grab;touch-action:none;"><img src="${UTILS.escapeHtml(dcconPreviewCache[item.url] || item.url)}" alt="${UTILS.escapeHtml(item.name)}" draggable="false" style="width:100%;height:100%;object-fit:contain;pointer-events:none;"></button>`).join('') + (selectedDccons.length ? '<button type="button" data-dccon-grip title="잡아 올리거나 내려 본문과 위치 변경" style="position:absolute;top:8px;right:4px;bottom:8px;width:22px;border:0;border-radius:6px;background:#292d36;color:#d4d8e2;cursor:ns-resize;touch-action:none;font-size:18px;font-weight:800;">↕</button>' : '');
+      selectedDcconList.querySelectorAll('[data-remove-dccon] img').forEach((image, index) => {
+        const item = selectedDccons[index];
+        if (!item?.previewBackupUrl) return;
+        image.dataset.dcconPreviewUrl = item.url;
+        image.dataset.dcconPreviewBackup = item.previewBackupUrl;
+        attachDcconPreview(image);
+      });
       selectedDcconList.querySelectorAll('[data-remove-dccon]').forEach(button => {
         button.addEventListener('click', () => { if (performance.now() < suppressDcconClickUntil) return; selectedDccons.splice(Number(button.dataset.removeDccon), 1); renderSelectedDccons(); syncDraftToStorage(); });
-        button.addEventListener('pointerdown', event => {
+          button.addEventListener('pointerdown', event => {
           if (event.button !== 0) return;
           const startIndex = Number(button.dataset.removeDccon); const startX = event.clientX; const startY = event.clientY;
-          let dragging = false; let dragMode = null;
+          let dragging = false; let dragMode = null; let placeholder = null; let grabOffsetX = 0; let grabOffsetY = 0; const switchBoundary = bodyComposer.getBoundingClientRect().top + bodyComposer.getBoundingClientRect().height / 2;
           try { button.setPointerCapture(event.pointerId); } catch (_) {}
           button.onpointermove = move => {
             const dx = move.clientX - startX; const dy = move.clientY - startY;
-            if (!dragging && Math.hypot(dx, dy) > 5) { dragging = true; dragMode = Math.abs(dy) > Math.abs(dx) ? 'vertical' : 'horizontal'; button.style.zIndex = '5'; button.style.opacity = '.82'; button.style.cursor = 'grabbing'; }
+            if (!dragging && Math.hypot(dx, dy) > 5) {
+              dragging = true; dragMode = Math.abs(dy) > Math.abs(dx) ? 'vertical' : 'horizontal';
+              const rect = button.getBoundingClientRect(); grabOffsetX = move.clientX - rect.left; grabOffsetY = move.clientY - rect.top;
+              placeholder = document.createElement('span'); placeholder.dataset.dcconDragPlaceholder = ''; Object.assign(placeholder.style, { display: 'block', flex: `0 0 ${rect.width}px`, width: `${rect.width}px`, height: `${rect.height}px`, border: '1px dashed #68718a', borderRadius: '7px', background: 'rgba(110,125,170,.12)' });
+              button.parentElement.insertBefore(placeholder, button);
+              Object.assign(button.style, { position: 'fixed', left: `${rect.left}px`, top: `${rect.top}px`, width: `${rect.width}px`, height: `${rect.height}px`, margin: '0', zIndex: '1000003', opacity: '.92', cursor: 'grabbing', pointerEvents: 'none', transition: 'none', transform: 'none', boxShadow: '0 10px 26px rgba(0,0,0,.48)' });
+            }
             if (!dragging) return;
-            button.style.transform = `translate(${dx}px,${dy}px)`;
-            if (dragMode === 'vertical') { const rect = bodyComposer.getBoundingClientRect(); const nextPosition = move.clientY < rect.top + rect.height / 2 ? 'before' : 'after'; if (nextPosition !== dcconPosition) { dcconPosition = nextPosition; applyDcconPosition(true); } }
+            button.style.left = `${move.clientX - grabOffsetX}px`; button.style.top = `${move.clientY - grabOffsetY}px`;
+            if (dragMode === 'vertical') {
+              const nextPosition = move.clientY < switchBoundary ? 'before' : 'after';
+              if (nextPosition !== dcconPosition) { dcconPosition = nextPosition; applyDcconPosition(false); }
+            } else {
+              const candidates = [...selectedDcconList.querySelectorAll('[data-remove-dccon]')].filter(candidate => candidate !== button);
+              let nearest = null; let nearestDistance = Infinity;
+              for (const candidate of candidates) { const rect = candidate.getBoundingClientRect(); const distance = Math.hypot(move.clientX - (rect.left + rect.width / 2), move.clientY - (rect.top + rect.height / 2)); if (distance < nearestDistance) { nearest = candidate; nearestDistance = distance; } }
+              if (nearest) { const rect = nearest.getBoundingClientRect(); const insertAfter = move.clientX > rect.left + rect.width / 2; const anchor = insertAfter ? nearest.nextSibling : nearest; if (anchor !== placeholder) selectedDcconList.insertBefore(placeholder, anchor); }
+            }
           };
           const stop = up => {
             button.onpointermove = null; button.onpointerup = null; button.onpointercancel = null;
             if (!dragging) return;
             suppressDcconClickUntil = performance.now() + 350;
-            let targetIndex = startIndex; let nearest = Infinity; const listRect = selectedDcconList.getBoundingClientRect();
-            if (dragMode === 'horizontal' && up.clientX >= listRect.left && up.clientX <= listRect.right && up.clientY >= listRect.top && up.clientY <= listRect.bottom) selectedDcconList.querySelectorAll('[data-remove-dccon]').forEach(candidate => { if (candidate === button) return; const rect = candidate.getBoundingClientRect(); const distance = Math.hypot(up.clientX - (rect.left + rect.width / 2), up.clientY - (rect.top + rect.height / 2)); if (distance < nearest) { nearest = distance; targetIndex = Number(candidate.dataset.removeDccon); } });
-            if (targetIndex !== startIndex) { const [moved] = selectedDccons.splice(startIndex, 1); selectedDccons.splice(targetIndex, 0, moved); }
+            if (placeholder?.isConnected) { selectedDcconList.insertBefore(button, placeholder); placeholder.remove(); }
+            button.removeAttribute('style');
+            const reordered = [...selectedDcconList.querySelectorAll('[data-remove-dccon]')].map(itemButton => selectedDccons[Number(itemButton.dataset.removeDccon)]);
+            if (reordered.length === selectedDccons.length) selectedDccons.splice(0, selectedDccons.length, ...reordered);
             renderSelectedDccons(); syncDraftToStorage();
           };
           button.onpointerup = stop; button.onpointercancel = stop;
@@ -2550,6 +2786,8 @@ window.ChzzkVS = window.ChzzkVS || {};
     };
     modalOverlay.querySelectorAll('[data-dccon-folder]').forEach(button => button.addEventListener('click', () => {
       const panel = modalOverlay.querySelector(`[data-dccon-panel="${CSS.escape(button.dataset.dcconFolder)}"]`);
+      const liveItemPanel = modalOverlay.querySelector('#chzzk-live-dccon-items');
+      if (liveItemPanel) liveItemPanel.hidden = true;
       modalOverlay.querySelectorAll('[data-dccon-panel]').forEach(item => { if (item !== panel) item.style.display = 'none'; });
       if (!panel) return;
       const shouldOpen = panel.style.display === 'none';
@@ -2564,9 +2802,6 @@ window.ChzzkVS = window.ChzzkVS || {};
       panel.style.maxHeight = `${Math.max(100, window.innerHeight - rect.bottom - 18)}px`;
       panel.style.pointerEvents = 'auto';
       panel.style.display = 'block';
-    }));
-    modalOverlay.querySelectorAll('[data-folder-scroll]').forEach(button => button.addEventListener('click', () => {
-      modalOverlay.querySelector('[data-folder-strip]')?.scrollBy({ left: Number(button.dataset.folderScroll) * 260, behavior: 'smooth' });
     }));
     const folderStrip = modalOverlay.querySelector('[data-folder-strip]');
     if (folderStrip) { let folderDrag = null; let folderScrollFrame = 0; folderStrip.addEventListener('pointerdown', event => { folderDrag = { pointerId: event.pointerId, x: event.clientX, left: folderStrip.scrollLeft, next: folderStrip.scrollLeft, moved: false }; }); folderStrip.addEventListener('pointermove', event => { if (!folderDrag) return; const delta = event.clientX - folderDrag.x; if (!folderDrag.moved && Math.abs(delta) > 3) { folderDrag.moved = true; folderStrip.style.scrollBehavior = 'auto'; try { folderStrip.setPointerCapture(folderDrag.pointerId); } catch (_) {} } if (!folderDrag.moved) return; folderDrag.next = folderDrag.left - delta; if (!folderScrollFrame) folderScrollFrame = requestAnimationFrame(() => { folderScrollFrame = 0; if (folderDrag) folderStrip.scrollLeft = folderDrag.next; }); }); const stopFolderDrag = event => { if (!folderDrag) return; if (folderDrag.moved) { event.preventDefault(); event.stopPropagation(); folderStrip.style.scrollBehavior = 'smooth'; } folderDrag = null; }; folderStrip.addEventListener('pointerup', stopFolderDrag); folderStrip.addEventListener('pointercancel', stopFolderDrag); folderStrip.addEventListener('dragstart', event => event.preventDefault()); }
@@ -2591,24 +2826,14 @@ window.ChzzkVS = window.ChzzkVS || {};
       renderSelectedDccons();
       syncDraftToStorage();
       modalOverlay.querySelectorAll('[data-dccon-panel]').forEach(panel => { panel.style.display = 'none'; });
+      const liveItemPanel = modalOverlay.querySelector('#chzzk-live-dccon-items');
+      if (liveItemPanel) liveItemPanel.hidden = true;
       bodyTextarea.focus();
     }));
     const saveImgBtn = modalOverlay.querySelector('#chzzk-save-img-btn');
     const makeWebpBtn = modalOverlay.querySelector('#chzzk-make-webp-btn');
     const editWebpBtn = modalOverlay.querySelector('#chzzk-edit-webp-btn');
     const openGalleryBtn = modalOverlay.querySelector('#chzzk-open-gallery-btn');
-    modalOverlay.querySelector('#chzzk-player-diagnose').addEventListener('click', async event => {
-      const button = event.currentTarget; button.disabled = true;
-      const video = findMainVideoElement(requestedType);
-      const report = globalThis.LiveShotPlayerDiagnostics(video);
-      const output = modalOverlay.querySelector('#chzzk-player-diagnostic-result');
-      output.value = '플레이어 및 로그인 상태의 영상 정보 제공 여부를 확인 중입니다…';
-      try {
-        const channelId = location.pathname.match(/^\/live\/([a-f0-9]{32})/)?.[1];
-        const authenticatedPlayback = channelId ? await globalThis.LiveShotAuthenticatedPlaybackCheck(channelId) : { status: 'not-live' };
-        output.value = JSON.stringify({ version: chrome.runtime.getManifest().version, ...report, authenticatedPlayback }, null, 2);
-      } finally { button.disabled = false; }
-    });
     const destSelect = modalOverlay.querySelector('#chzzk-gallery-dest-select');
     const destBadge = modalOverlay.querySelector('#chzzk-gallery-dest-badge');
     const destManageToggleBtn = modalOverlay.querySelector('#chzzk-dest-manage-toggle-btn');

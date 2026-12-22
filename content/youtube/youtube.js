@@ -309,7 +309,7 @@
       { id: 'virtual_streamer', name: '버츄얼 스트리머 미니 갤러리', url: 'https://gall.dcinside.com/mini/board/lists/?id=virtual_streamer' }
     ];
     const savedDestinations = await chrome.storage.sync.get(['galleryDestinations', 'selectedGalleryUrl', 'dcconFavorites', 'dcconFolders', 'dcconFolderCovers']);
-    const savedDcconPreviews = await chrome.storage.local.get({ dcconPreviewCache: {}, dcconFavorites: null, dcconFolders: null, dcconFolderCovers: null, dcconRecentIds: [] });
+    const savedDcconPreviews = await chrome.storage.local.get({ dcconPreviewCache: {}, dcconFavorites: null, dcconFolders: null, dcconFolderCovers: null, dcconRecentIds: [], dcconLivePackages: [], dcconPackageSettings: {} });
     const dcconPreviewCache = savedDcconPreviews.dcconPreviewCache || {};
     if (Array.isArray(savedDestinations.galleryDestinations) && savedDestinations.galleryDestinations.length) {
       destinations = savedDestinations.galleryDestinations.filter(item => item?.name && item?.url);
@@ -318,23 +318,51 @@
     let selectedUrl = destinations.some(item => item.url === savedDestinations.selectedGalleryUrl)
       ? savedDestinations.selectedGalleryUrl : destinations[0].url;
     let activeDest = destinations.find(item => item.url === selectedUrl) || destinations[0];
-    const dcconFavorites = Array.isArray(savedDcconPreviews.dcconFavorites) ? savedDcconPreviews.dcconFavorites : (Array.isArray(savedDestinations.dcconFavorites) ? savedDestinations.dcconFavorites : []);
-    const dcconFolders = Array.isArray(savedDcconPreviews.dcconFolders) && savedDcconPreviews.dcconFolders.length ? savedDcconPreviews.dcconFolders : (Array.isArray(savedDestinations.dcconFolders) && savedDestinations.dcconFolders.length ? savedDestinations.dcconFolders : ['기본']);
+    let dcconFavorites = Array.isArray(savedDcconPreviews.dcconFavorites) ? [...savedDcconPreviews.dcconFavorites] : (Array.isArray(savedDestinations.dcconFavorites) ? [...savedDestinations.dcconFavorites] : []);
+    const dcconPackageSettings = savedDcconPreviews.dcconPackageSettings && typeof savedDcconPreviews.dcconPackageSettings === 'object' ? savedDcconPreviews.dcconPackageSettings : {};
+    const dcconLivePackages = Array.isArray(savedDcconPreviews.dcconLivePackages) ? savedDcconPreviews.dcconLivePackages : [];
+    const knownDcconUrls = new Set(dcconFavorites.map(item => item.url).filter(Boolean));
+    for (const pack of dcconLivePackages) {
+      const packageId = String(pack?.package_idx || '');
+      if (!packageId || dcconPackageSettings[packageId]?.enabled === false || !Array.isArray(pack.items)) continue;
+      for (const item of pack.items) {
+        if (!item?.url || knownDcconUrls.has(item.url)) continue;
+        const detail = String(item.detail || item.detail_idx || item.id || '');
+        dcconFavorites.push({ ...item, id: item.id || `dccon_${packageId}_${detail}`, detail, package_idx: packageId, packageTitle: item.packageTitle || pack.name || pack.title || '디시콘', folder: '디시콘', favorite: false });
+        knownDcconUrls.add(item.url);
+      }
+    }
+    let dcconFolders = Array.isArray(savedDcconPreviews.dcconFolders) && savedDcconPreviews.dcconFolders.length ? [...savedDcconPreviews.dcconFolders] : (Array.isArray(savedDestinations.dcconFolders) && savedDestinations.dcconFolders.length ? [...savedDestinations.dcconFolders] : ['기본']);
+    if (dcconFavorites.some(item => item.folder === '디시콘') && !dcconFolders.includes('디시콘')) dcconFolders.push('디시콘');
     const dcconFolderCovers = savedDcconPreviews.dcconFolderCovers && typeof savedDcconPreviews.dcconFolderCovers === 'object' ? savedDcconPreviews.dcconFolderCovers : (savedDestinations.dcconFolderCovers && typeof savedDestinations.dcconFolderCovers === 'object' ? savedDestinations.dcconFolderCovers : {});
     const getFolderCover = folder => dcconFavorites.find(item => (item.folder || '기본') === folder)?.url || '';
+    const loadYouTubeDcconImage = button => {
+      const image = button.querySelector('img');
+      if (image?.dataset.src) { image.src = image.dataset.src; delete image.dataset.src; }
+    };
     const renderDcconPicker = () => {
       const pageSize = 24;
       const recentIds = Array.isArray(savedDcconPreviews.dcconRecentIds) ? savedDcconPreviews.dcconRecentIds : [];
-      const allEntries = dcconFavorites.map((item, dcIndex) => ({ item, dcIndex }));
+      const allEntries = dcconFavorites.map((item, dcIndex) => ({ item, dcIndex })).filter(entry => !entry.item.package_idx || dcconPackageSettings[String(entry.item.package_idx)]?.enabled !== false);
       const smileIcon = '<svg viewBox="0 0 40 40" aria-hidden="true" style="width:100%;height:100%;display:block"><circle cx="20" cy="20" r="18" fill="#b8bdc7"/><circle cx="14" cy="16" r="2.2" fill="#50545c"/><circle cx="26" cy="16" r="2.2" fill="#50545c"/><path d="M12 23.5c2.2 4.2 5.1 6.2 8 6.2s5.8-2 8-6.2" fill="none" stroke="#50545c" stroke-width="2.6" stroke-linecap="round"/></svg>';
       const starIcon = '<svg viewBox="0 0 40 40" aria-hidden="true" style="width:100%;height:100%;display:block"><rect x="2" y="2" width="36" height="36" rx="8" fill="#343944"/><path d="m20 7.5 3.8 7.8 8.6 1.2-6.2 6 1.5 8.5-7.7-4-7.7 4 1.5-8.5-6.2-6 8.6-1.2z" fill="#ffd45c" stroke="#fff0a6" stroke-width="1" stroke-linejoin="round"/></svg>';
-      const pickerFolders = [{ key: '__recent__', label: '최근 사용', icon: smileIcon, entries: recentIds.map(id => allEntries.find(entry => entry.item.id === id)).filter(Boolean) }, { key: '__favorites__', label: '즐겨찾기', icon: starIcon, entries: allEntries.filter(entry => entry.item.favorite) }, ...dcconFolders.map(folder => ({ key: folder, label: folder, cover: getFolderCover(folder), entries: allEntries.filter(entry => (entry.item.folder || '기본') === folder) }))];
+      const entriesById = new Map(allEntries.map(entry => [entry.item.id, entry]));
+      const entriesByPackage = new Map();
+      for (const entry of allEntries) {
+        const id = String(entry.item.package_idx || '');
+        if (id) { if (!entriesByPackage.has(id)) entriesByPackage.set(id, []); entriesByPackage.get(id).push(entry); }
+      }
+      const packageFolders = dcconLivePackages.map((pack, index) => ({ pack, index, id: String(pack.package_idx || '') }))
+        .filter(({ id }) => entriesByPackage.has(id))
+        .sort((a, b) => (Number.isFinite(Number(dcconPackageSettings[a.id]?.order)) ? Number(dcconPackageSettings[a.id].order) : a.index) - (Number.isFinite(Number(dcconPackageSettings[b.id]?.order)) ? Number(dcconPackageSettings[b.id].order) : b.index) || a.index - b.index)
+        .map(({ pack, id }) => ({ key: `__package_${id}__`, label: pack.name || pack.title || '디시콘', cover: pack.coverUrl || pack.items?.[0]?.packageCoverUrl || entriesByPackage.get(id)[0].item.url, entries: entriesByPackage.get(id) }));
+      const pickerFolders = [{ key: '__recent__', label: '최근 사용', icon: smileIcon, entries: recentIds.map(id => entriesById.get(id)).filter(Boolean) }, { key: '__favorites__', label: '즐겨찾기', icon: starIcon, entries: allEntries.filter(entry => entry.item.favorite) }, ...packageFolders, ...dcconFolders.filter(folder => folder !== '디시콘' && folder !== '디시콘 목록').map(folder => ({ key: folder, label: folder, cover: getFolderCover(folder), entries: allEntries.filter(entry => !entry.item.package_idx && (entry.item.folder || '기본') === folder) }))];
       const arrows = pickerFolders.length > 6;
       const folderButtons = pickerFolders.map(folder => `<button type="button" class="yt-draft-mini-btn" data-yt-dccon-folder="${escapeHtml(folder.key)}" title="${escapeHtml(folder.label)}" style="width:44px;height:44px;min-width:44px;padding:3px;">${folder.icon || (folder.cover ? `<img src="${escapeHtml(dcconPreviewCache[folder.cover] || folder.cover)}" alt="${escapeHtml(folder.label)}" style="width:100%;height:100%;object-fit:contain;border-radius:5px;">` : '📁')}</button>`).join('');
       const panels = pickerFolders.map(folder => {
         const entries = folder.entries;
         const pages = Math.max(1, Math.ceil(entries.length / pageSize));
-        const items = entries.map((entry, localIndex) => `<button type="button" data-yt-add-dccon="${entry.dcIndex}" data-yt-dccon-page-item="${Math.floor(localIndex / pageSize)}" title="${escapeHtml(entry.item.name)}" style="display:${localIndex < pageSize ? 'block' : 'none'};width:100%;height:76px;box-sizing:border-box;padding:2px;border:1px solid #3d4350;border-radius:6px;background:#0f1115;cursor:pointer;"><img src="${escapeHtml(dcconPreviewCache[entry.item.url] || entry.item.url)}" alt="${escapeHtml(entry.item.name)}" style="display:block;width:100%;height:100%;object-fit:contain;"></button>`).join('');
+        const items = entries.map((entry, localIndex) => `<button type="button" data-yt-add-dccon="${entry.dcIndex}" data-yt-dccon-page-item="${Math.floor(localIndex / pageSize)}" title="${escapeHtml(entry.item.name)}" style="display:${localIndex < pageSize ? 'block' : 'none'};width:100%;height:76px;box-sizing:border-box;padding:2px;border:1px solid #3d4350;border-radius:6px;background:#0f1115;cursor:pointer;"><img data-src="${escapeHtml(dcconPreviewCache[entry.item.url] || entry.item.url)}" alt="${escapeHtml(entry.item.name)}" style="display:block;width:100%;height:100%;object-fit:contain;"></button>`).join('');
         return `<div data-yt-dccon-panel="${escapeHtml(folder.key)}" data-page="0" data-pages="${pages}" style="display:none;position:absolute;left:0;top:50px;width:520px;max-height:380px;overflow:auto;box-sizing:border-box;padding:10px;background:#171a1f;color:#fff;border:1px solid #5965d8;border-radius:9px;box-shadow:0 12px 30px rgba(0,0,0,.6);z-index:20;"><div style="display:grid;grid-template-columns:repeat(6,1fr);gap:7px;">${items}</div>${pages > 1 ? `<div style="display:flex;justify-content:center;align-items:center;gap:10px;margin-top:9px;color:#fff;"><button type="button" data-yt-dccon-page-prev style="background:#292d36;color:#fff;border:1px solid #4a5060;border-radius:5px;">‹</button><span data-yt-dccon-page-label style="color:#fff;">1 / ${pages}</span><button type="button" data-yt-dccon-page-next style="background:#292d36;color:#fff;border:1px solid #4a5060;border-radius:5px;">›</button></div>` : ''}</div>`;
       }).join('');
       return `<div style="position:relative;display:flex;align-items:center;gap:5px;max-width:390px;">${arrows ? '<button type="button" class="yt-draft-mini-btn" data-yt-folder-scroll="-1" style="min-width:28px;height:44px;padding:3px;">‹</button>' : ''}<div data-yt-folder-strip style="display:flex;gap:6px;overflow:hidden;scroll-behavior:smooth;">${folderButtons}</div>${arrows ? '<button type="button" class="yt-draft-mini-btn" data-yt-folder-scroll="1" style="min-width:28px;height:44px;padding:3px;">›</button>' : ''}${panels}</div>`;
@@ -612,6 +640,9 @@
       panel.style.maxHeight = `${Math.max(100, window.innerHeight - rect.bottom - 18)}px`;
       panel.style.pointerEvents = 'auto';
       panel.style.display = 'block';
+      panel.querySelectorAll('[data-yt-dccon-page-item]').forEach(item => {
+        if (item.style.display === 'block') loadYouTubeDcconImage(item);
+      });
     }));
     overlay.querySelectorAll('[data-yt-folder-scroll]').forEach(button => button.addEventListener('click', () => {
       overlay.querySelector('[data-yt-folder-strip]')?.scrollBy({ left: Number(button.dataset.ytFolderScroll) * 260, behavior: 'smooth' });
@@ -624,7 +655,7 @@
       const page = Math.max(0, Math.min(pages - 1, Number(panel?.dataset.page || 0) + delta));
       if (!panel) return;
       panel.dataset.page = String(page);
-      panel.querySelectorAll('[data-yt-dccon-page-item]').forEach(item => { item.style.display = Number(item.dataset.ytDcconPageItem) === page ? 'block' : 'none'; });
+      panel.querySelectorAll('[data-yt-dccon-page-item]').forEach(item => { const visible = Number(item.dataset.ytDcconPageItem) === page; item.style.display = visible ? 'block' : 'none'; if (visible) loadYouTubeDcconImage(item); });
       const label = panel.querySelector('[data-yt-dccon-page-label]');
       if (label) label.textContent = `${page + 1} / ${pages}`;
     };
