@@ -296,13 +296,16 @@
       // 동작하도록 원본 URL 문자열로 삽입합니다.
       // 이미지는 외부 URL로 삽입하지 않고 디시의 정식 파일 첨부 입력란으로 업로드합니다.
       const imageHtml = '';
+      const linkStyle = 'background:transparent!important;border:0!important;box-shadow:none!important;padding:0';
+      const makeLink = (url, title) =>
+        `<p style="${linkStyle}"><a href="${escapeHtml(url)}" target="_blank" rel="noopener" style="${linkStyle}">${escapeHtml(title)}</a></p>`;
       const primaryLinkHtml = liveUrl
         ? (isYoutube
-          ? `<p>${escapeHtml(liveUrl)}</p>`
-          : `<p><a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener">${escapeHtml(liveTitleText || linkActionText)}</a></p>`)
+          ? `<p style="${linkStyle}">${escapeHtml(liveUrl)}</p>`
+          : makeLink(liveUrl, liveTitleText || linkActionText))
         : '';
       const liveExtraLinkHtml = hasActiveLive
-        ? `<p><a href="${escapeHtml(streamerLiveInfo.liveUrl)}" target="_blank" rel="noopener">${escapeHtml(streamerLiveInfo.liveTitle || '치지직 실시간 라이브')}</a></p>`
+        ? makeLink(streamerLiveInfo.liveUrl, streamerLiveInfo.liveTitle || '치지직 실시간 라이브')
         : '';
       const fullCardsHtml = draft.insertHyperlink === false ? imageHtml : `${imageHtml}${primaryLinkHtml}${liveExtraLinkHtml}${primaryLinkHtml || liveExtraLinkHtml ? '<p><br></p>' : ''}`;
       const legacyDccon = draft.dccon && typeof draft.dccon === 'object' ? draft.dccon : null;

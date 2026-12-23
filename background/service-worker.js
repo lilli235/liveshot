@@ -96,7 +96,7 @@ async function requestDcconPage(pageNumber, galleryUrl) {
     } catch (_) { continue; }
     const result = results?.[0]?.result;
     if (result?.status >= 200 && result?.status < 300 && result?.data?.target === 'icon' && Array.isArray(result?.data?.list)) {
-      dcconContextTab = { id: candidate.id, owned: false };
+      dcconContextTab = { id: candidate.id, owned: dcconContextTab?.id === candidate.id && dcconContextTab.owned === true };
       return result.data;
     }
     lastResult = result || lastResult;
